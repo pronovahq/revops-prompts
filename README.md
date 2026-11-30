@@ -19,7 +19,7 @@ The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check
 
 ## Set up once
 
-1. For each field the prompts read, write down what it means and who owns it. Our free [field dictionary kit](https://github.com/pronovahq/field-dictionary-kit) gives you a template and a prompt that drafts the entries with you.
+1. For each field the prompts read, write down what it means and who owns it. Our free [field dictionary kit](https://pronovahq.com/kits/field-dictionary) gives you a template and a prompt that drafts the entries with you.
 2. Turn on your CRM's connector in Claude and sign in as yourself, so Claude can see and change only what you can. In our HubSpot test, the change history marked every edit made through the connector, so you can tell Claude's edits from your reps'.
 3. Set the connector's write tools to Needs approval. In Claude, go to Customize, then Connectors, select your CRM connector and choose Needs approval for the write tools under Tool permissions. This is the gate that counts, because in our test HubSpot's connector saved a change without asking for any confirmation of its own.
 4. HubSpot's connector can't see notes and activities when Sensitive Data is on, and three of these prompts need them. So ask Claude to quote the latest note on one deal and compare it with the record. If Claude can't quote the note, paste an activity export with each prompt (steps below).
@@ -40,6 +40,24 @@ In Pipedrive, a global admin opens Tools and apps, then [Export data](https://su
 
 CRM cleanup proposes a batch of fixes, only to fields RevOps owns, and writes nothing until you approve the batch and then each write. In the forecast roll-up, week 1 only saves the export and the commit total; the comparison starts in week 2.
 
+### Approval before every write
+
+CRM cleanup is the only prompt that changes your CRM. Nothing changes until you approve the batch and each write.
+
+```mermaid
+flowchart LR
+  A["01 Claude proposes a batch<br/>Up to 25 fixes, each with<br/>the line that shows it"] --> B["02 You open the rows<br/>The ones checks.md asks for"]
+  B --> C["03 You approve the batch<br/>One wrong value: reject it all<br/>and tell Claude why"]
+  C --> D["04 Claude asks before each write<br/>Write tools set to<br/>Needs approval"]
+  D --> E["05 CRM updated<br/>Only fields RevOps owns"]
+  classDef claude fill:#F6F7FA,stroke:#E6E9EF,color:#15181D
+  classDef you fill:#F3EFC6,stroke:#E6E1A8,color:#15181D
+  classDef write fill:#CDEBDD,stroke:#B7DFCC,color:#15181D
+  class A,B claude
+  class C,D you
+  class E write
+```
+
 ## What we tested, and what we didn't
 
 We ran all four prompts on 29 November 2026 in a HubSpot test account with 15 made-up open deals, after moving, adding and changing a few of them so each prompt had something to find. The handoff also read a test proposal in Google Drive and a test email in Gmail.
@@ -56,6 +74,16 @@ We also tested the approval step on its own: Claude asked before the write, and 
 What we did not test: Pipedrive, the handoff's chat thread, and a real duplicate in CRM cleanup's check 3, because our test deals had no companies linked. In the forecast roll-up and cleanup checks 2 and 3, a deal search stood in for the pasted export. We'll update this repository once we've run the prompts on Pipedrive.
 
 Every deal in these tests is made up.
+
+## Keeping it working
+
+Each of these jobs can still go wrong as the tools and people behind them change, so a person checks the result on every run.
+
+Claude answers only when someone runs a prompt, and it won't flag a deal the moment it slips. A prompt can also fail without raising an error, which is why you check two numbers by hand against the CRM every week: the count of deals read in pipeline review prep and the commit total in the forecast roll-up.
+
+The tools each CRM's connector offers can change, and a newer model can answer the same question differently. So after a connector change or a new model name in your chat, rerun those two checks.
+
+The person who set a prompt up can leave or forget how it works, and the handoff's connections to email, drive and chat need someone to keep them working. So write each job down where the team can find it, with the fields it reads, the prompt, the check and its owner, so the next person can run it.
 
 ## Make your own copy
 
