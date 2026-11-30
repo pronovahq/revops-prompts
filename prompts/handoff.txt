@@ -1,0 +1,13 @@
+The deal [deal name] closed. Read the deal record, the signed
+proposal in [shared folder or email thread], the email thread
+[subject line] and the chat thread [channel name].
+Write a handoff note for [head of customer success] with the
+sections scope sold, dates, stakeholders, promises and open risks,
+and link each point to the message or document it came from.
+A promise is any commitment on price, dates, scope, support level
+or named people.
+Then list, separately, every promise you found in email or chat
+that is not in the signed proposal. If you cannot open one of
+these sources, say which one and stop. Before the note, list
+which documents and threads you read and how many messages each
+held.

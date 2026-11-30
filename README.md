@@ -1,0 +1,76 @@
+# RevOps prompt set
+
+Four Claude prompts for pipeline review prep, CRM cleanup, the forecast roll-up and the deal handoff, each with a check before the answer goes to anyone.
+
+Claude returns only the deals that break a rule you set, says how many records it read and links each line to its record. You check about five lines instead of skimming 40.
+
+The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check the Answers](https://pronovahq.com/blog/ai-for-revops-small-team). The kit page is [pronovahq.com/kits/revops-prompt-set](https://pronovahq.com/kits/revops-prompt-set).
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| prompts/pipeline-review-prep.txt | The deals that changed, went stale or are new since last week, each with a record link and one next step. Run it each week before the pipeline review |
+| prompts/crm-cleanup.txt | Proposed fixes to fields RevOps owns, plus notes for deal owners about past close dates and possible duplicates. The only prompt that changes your CRM, and only after you approve |
+| prompts/forecast-roll-up.txt | Which deals moved in or out of commit and best case since last week, and why. Run it each week before the forecast call |
+| prompts/handoff.txt | A note for customer success, plus the promises in email or chat that the signed proposal leaves out. Run it each time a deal closes |
+| checks.md | What to check before each answer goes to anyone |
+| CHANGELOG.md | One dated line per change to a prompt |
+
+## Set up once
+
+1. For each field the prompts read, write down what it means and who owns it. Our free [field dictionary kit](https://github.com/pronovahq/field-dictionary-kit) gives you a template and a prompt that drafts the entries with you.
+2. Turn on your CRM's connector in Claude and sign in as yourself, so Claude can see and change only what you can. In our HubSpot test, the change history marked every edit made through the connector, so you can tell Claude's edits from your reps'.
+3. Set the connector's write tools to Needs approval. In Claude, go to Customize, then Connectors, select your CRM connector and choose Needs approval for the write tools under Tool permissions. This is the gate that counts, because in our test HubSpot's connector saved a change without asking for any confirmation of its own.
+4. HubSpot's connector can't see notes and activities when Sensitive Data is on, and three of these prompts need them. So ask Claude to quote the latest note on one deal and compare it with the record. If Claude can't quote the note, paste an activity export with each prompt (steps below).
+5. Use a Claude business plan whose terms include Anthropic's [data processing agreement](https://www.anthropic.com/legal/data-processing-addendum), such as Claude Team or Enterprise, because the CRM records you connect or paste go to Anthropic. Ask whoever owns data protection to check those terms first.
+
+### Getting the activity export
+
+To get the activity export in HubSpot, go to Reporting, then Reports, click Create report and pick Custom report. The [custom report builder](https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder) needs a Professional or Enterprise subscription. Choose Activities and Deals as data sources, add the activity type, date and text and the deal's record ID, filter to open deals and the last 30 days, then save the report and export it as CSV.
+
+In Pipedrive, a global admin opens Tools and apps, then [Export data](https://support.pipedrive.com/hc/en-us/articles/115000797525-Exporting-data-from-Pipedrive), exports Activities and then Notes as CSV, and downloads both from Generated exports. Before you rely on either export, open a few rows and compare them with their records.
+
+## Use a prompt
+
+1. Copy the prompt into a Claude chat with your CRM connector on.
+2. Replace every bracketed value, such as your stage definitions, stale limits and thresholds.
+3. Keep the note for your CRM (In HubSpot or In Pipedrive) without its outer brackets, and delete the other one.
+4. Run it, then do that prompt's check in checks.md before the answer goes to anyone.
+
+CRM cleanup proposes a batch of fixes, only to fields RevOps owns, and writes nothing until you approve the batch and then each write. In the forecast roll-up, week 1 only saves the export and the commit total; the comparison starts in week 2.
+
+## What we tested, and what we didn't
+
+We ran all four prompts on 29 November 2026 in a HubSpot test account with 15 made-up open deals, after moving, adding and changing a few of them so each prompt had something to find. The handoff also read a test proposal in Google Drive and a test email in Gmail.
+
+| Prompt | What we set up | What it found | What it did not do |
+|---|---|---|---|
+| Pipeline review prep | 15 open deals, one close date moved and moved back during the week | Read all 15 deals and their history, and counted the moved-and-moved-back close date as unchanged | Change anything in the CRM |
+| CRM cleanup | Notes that show the deal type on two deals, and seven deals with a close date in the past | Proposed two deal type fixes, each with the note that shows it, put the rest under needs a person, and drafted seven notes for the deal owners | Write a fix before approval |
+| Forecast roll-up | One deal moved into commit, one moved out, one amount raised by 5,000 | Explained all three moves, and the three changes added up exactly to the change in the commit total | Add up any total itself |
+| Handoff | A closed deal with a proposal in Google Drive and an email that promised three things the proposal leaves out | Found all three promises and linked each one to the email it came from | Read the chat thread, which we haven't tested yet |
+
+We also tested the approval step on its own: Claude asked before the write, and HubSpot's connector added no confirmation of its own.
+
+What we did not test: Pipedrive, the handoff's chat thread, and a real duplicate in CRM cleanup's check 3, because our test deals had no companies linked. In the forecast roll-up and cleanup checks 2 and 3, a deal search stood in for the pasted export. We'll update this repository once we've run the prompts on Pipedrive.
+
+Every deal in these tests is made up.
+
+## Make your own copy
+
+On GitHub, select Use this template to make your own copy, which can be private and has no link back to ours. Branch protection rules don't come along, so set your own.
+
+To change a prompt:
+
+1. Edit the file in prompts/ on a branch.
+2. Add one line to CHANGELOG.md with today's date, what changed and why.
+3. Open a pull request. The template asks for a test run.
+
+## Credentials
+
+This repository holds no credentials and should never hold one. Connectors to your CRM, email and chat stay in each person's own app. Record exports can hold client data, so the .gitignore blocks CSV and Excel files. It is not a substitute for checking what you commit.
+
+## License
+
+MIT. See LICENSE.

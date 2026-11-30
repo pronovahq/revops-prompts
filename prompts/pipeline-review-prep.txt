@@ -1,0 +1,54 @@
+Context: you are preparing the pre-read for our weekly pipeline
+review, which [head of sales] runs. Today's date is [date]. The
+week started [date of last week's run].
+
+Definitions: [paste the field and stage definitions: stage names
+with entry criteria]
+Stale = no logged activity for more than the days set for its
+stage: [stage name: N days, one line per stage].
+
+Scope: read every deal in [saved view] through the CRM
+connector, with record ID, deal, stage, amount, close date,
+owner and last activity date.
+Then find each deal's values at the start of the week.
+[In HubSpot: search the deals in [pipeline], open or closed,
+modified since the week started. For each, read the property
+history of stage, amount, close date and owner with no date
+filter, and take the last value set before the week started.
+Every other deal had today's values. Use the view's filters,
+[paste them], to tell which deals were in the view then.]
+[In Pipedrive: use the snapshot file I attach from last week's
+run. On the first run there is none: run only condition 3
+this week.]
+Compare start-of-week values with today's. A value that changed
+and changed back counts as unchanged. If you cannot read a
+deal's history, list it under "history not read" and do not
+guess.
+
+List a deal only if one of these is true:
+1. Its stage changed since the week started.
+2. Its close date moved later.
+3. It is stale under our definition.
+4. Its amount changed by more than [threshold, such as 20% or
+   5,000 EUR, whichever is larger].
+5. It was in the view at the start of the week but is not now.
+   Say whether the record shows it won, lost or moved out of
+   the view.
+6. Its stage advanced since the week started, but the record
+   does not show the entry criteria for the new stage.
+7. It is in the view now but was not at the start of the week.
+
+Output: at most [10] lines, as a table with the columns deal,
+owner, amount, what changed, record link, next step, sorted by
+owner. If more deals qualify, list the largest by amount.
+Build each record link as [your CRM's record URL with {record ID}:
+open any deal, copy its URL and put {record ID} where the ID is].
+If a row has no record ID, write no link.
+Every next step must point to something in the record. If nothing
+does, write "no next step found".
+If a field you need is empty, say so and do not guess.
+Before the table, state how many deals the view holds, how many
+deals' history you read, how many qualified, and how many
+qualified but did not fit under the line cap.
+[In Pipedrive: end with a CSV snapshot of the view, with record
+ID, deal, stage, amount, close date and owner, for next week.]

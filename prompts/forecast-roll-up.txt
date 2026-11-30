@@ -1,0 +1,33 @@
+Definitions: commit = [your rule, such as stage Contract sent or
+later]. Best case = [your rule].
+
+Below I paste this week's export of [report name], with record
+ID. Last week's commit total, quoted in last week's roll-up, was
+[amount]. Take every amount and total from the report or the
+CRM, and quote this week's commit total exactly as the report
+shows it. Subtract only to show one deal's change, and do not
+add up any amounts yourself.
+
+Find each deal's values a week ago, on [date of last week's run].
+[In HubSpot: for each deal in the export, and each deal in
+[pipeline] modified since that date, read the property history
+of stage, amount and [forecast category, if you use one] with no
+date filter, and take the last value set before that date.]
+[In Pipedrive: I also paste last week's export of the same
+report.]
+A value that changed and changed back counts as unchanged.
+Open a record through the CRM connector only to read its history
+or find the reason a deal moved.
+
+List every deal that entered or left commit or best case, every
+deal in commit whose amount changed, and every other deal whose
+amount changed by more than [threshold].
+
+Output: a table with the columns deal, last week, this week,
+change, record link, reason found in the record. If the record
+gives no reason, write "no reason on record".
+Build each record link as [your CRM's record URL with {record ID}].
+If a row has no record ID, write no link.
+Before the table, state how many deals the export holds, how many
+deals' history you read, and any deal whose history you could
+not read.

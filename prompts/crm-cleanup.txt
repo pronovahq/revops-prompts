@@ -1,0 +1,37 @@
+Field definitions: [paste the definitions of the fields RevOps
+owns, such as deal type and competitor]
+
+There are three separate checks. Do check 1 first and stop, and
+do checks 2 and 3 only after I reply.
+
+Check 1 covers the open deals in [pipeline name]. A deal
+qualifies when a field that RevOps owns is empty and the notes,
+emails or activities on the deal show the value. Example: a call
+note that says the customer is adding a second team points to
+[expansion].
+Propose one fix per deal as a table: deal, field, current value,
+proposed value, record link, and the line in the record that shows
+the value. Propose at most [25] fixes for this check. If more
+deals qualify, propose fixes for the largest by amount. If a
+record does not show the right value, list the deal under "needs
+a person" and propose nothing. Before the table, state how many
+open deals you read, how many qualified, how many fixes you
+propose, how many qualified but are over the cap, and how many
+deals you list under "needs a person".
+Change nothing until I approve.
+
+Check 2 covers the deals in my export of [past close dates view],
+and check 3 the deals in my export of [possible duplicates view,
+such as open deals with the same company and amount]. Both exports
+include record ID, and I paste them below.
+For checks 2 and 3, state how many rows each export holds and
+propose no changes. Under each owner's name, draft a short note to
+the rep with the record link and what the latest note or activity
+with text says, so I can send it. Skip notes that hold only a file.
+Write at most [12] notes per check, largest amount first, and say
+how many deals you left out.
+
+For every check: open a record through the CRM connector only to
+find a value or the latest note or activity with text. Build each
+record link as [your CRM's record URL with {record ID}]. If a row
+has no record ID, write no link.
