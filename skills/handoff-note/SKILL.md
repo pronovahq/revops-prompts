@@ -12,7 +12,8 @@ This skill only reads. Change nothing in the CRM, the drive, email or chat.
 ## Before you start
 
 1. Check which connectors are on in this chat: the CRM, and where the proposal, the email thread and the chat thread live.
-2. Ask for every value below that the person has not already given. Ask in one message, before you read anything. Never guess a value.
+2. Look for the team's field dictionary, a file called field-dictionary.md, in the project's knowledge or files, the root of the repository, or a file the person attached. If it exists, read the deal record's fields by its meanings, such as what Amount, Close date or Renewal date hold in this team. If there is none, go on without it and do not ask for one.
+3. Ask for every value below that the person has not already given. Ask in one message, before you read anything. Never guess a value.
    - The name of the deal that closed.
    - Where the signed proposal is: a shared folder or an email thread.
    - The subject line of the email thread.
