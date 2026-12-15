@@ -109,14 +109,14 @@ We also tested the approval step on its own: Claude asked before the write, and 
 
 What we did not test: Pipedrive, the handoff's chat thread, and a real duplicate in CRM cleanup's check 3, because our test deals had no companies linked. In the forecast roll-up and cleanup checks 2 and 3, a deal search stood in for the pasted export. We'll update this repository once we've run the prompts on Pipedrive.
 
-On 15 December 2026 we ran version 0.1.0 of the plugin, loaded into Claude Code from a local folder, on Claude Sonnet 5.5. All five skills loaded and ran, and no session called a write tool. Nobody has rerun the 29 November test set through the plugin.
+On 15 December 2026 we ran version 0.1.0 of the plugin, loaded into Claude Code from a local folder, on Claude Sonnet 5.5. All five skills loaded and ran. We switched off every write tool for these sessions, so the runs show nothing about what a skill does when it can write. Nobody has rerun the 29 November test set through the plugin.
 
 | Skill | What we ran | What it showed | What it did not show |
 |---|---|---|---|
 | pipeline-review-prep | Read-only, on 20 open deals in a second HubSpot test account | Stated its counts and reported no change | That it catches a move: the account had none that week |
 | forecast-roll-up | Read-only, same account; a deal search stood in for the export | Reported no deal in or out of commit or best case, and added up no total itself | That it explains a move: the account had none that week |
-| crm-cleanup | Check 1 only, read-only | Proposed 8 deal type fixes, each with its note, and wrote nothing; it marked one proposal as an inference | Checks 2 and 3, batch approval, any write |
-| handoff-note | Three made-up files in a folder | Listed all three promises the proposal leaves out, each linked to its message | That its list holds only promises: it added a fourth line about price, which is not a promise |
+| crm-cleanup | Check 1 only, read-only | Proposed 8 deal type fixes, each with its note; it marked one proposal as an inference | Checks 2 and 3, batch approval, any write |
+| handoff-note | Three made-up files in a folder | Listed all three promises the proposal leaves out, each linked to its message | That its list holds only promises: it added a fourth line, "Third site needs a new quote", and the answer itself called that line a scope boundary, not a firm promise |
 | field-dictionary | The 12 questions in field-tests.md, each in a fresh session | 11 of 12 answers matched | On question 9, Claude did not pick the skill on its own. Named with `/pronova-revops:field-dictionary`, the answer matched |
 
 What we did not test through the plugin: installing from the repository address (those steps need the plugin on the main branch first), a week with real moves, CRM cleanup's checks 2 and 3 and its writes, the handoff note on Google Drive, Gmail and a chat thread, and Pipedrive.
