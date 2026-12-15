@@ -2,6 +2,8 @@
 
 Four Claude prompts for pipeline review prep, CRM cleanup, the forecast roll-up and the deal handoff, each with a check before the answer goes to anyone.
 
+The repository is also a Claude plugin, `pronova-revops`, with the four prompts and the field dictionary as skills. See [Install as a plugin](#install-as-a-plugin).
+
 Claude returns only the deals that break a rule you set, says how many records it read and links each line to its record. You check about five lines instead of skimming 40.
 
 The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check the Answers](https://pronovahq.com/blog/ai-for-revops-small-team). The kit page is [pronovahq.com/kits/revops-prompt-set](https://pronovahq.com/kits/revops-prompt-set).
@@ -16,6 +18,10 @@ The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check
 | prompts/handoff.txt | A note for customer success, plus the promises in email or chat that the signed proposal leaves out. Run it each time a deal closes |
 | checks.md | What to check before each answer goes to anyone |
 | CHANGELOG.md | One dated line per change to a prompt |
+| .claude-plugin/plugin.json | The plugin's name, version and description |
+| .claude-plugin/marketplace.json | The catalog that lets Claude install the plugin from this repository |
+| skills/ | The five skills: the four prompts written as steps for Claude, each with its check, plus the field dictionary skill |
+| skills/*/references/ | The HubSpot and Pipedrive steps for pipeline review prep, the forecast roll-up and CRM clean-up |
 
 ## Set up once
 
@@ -58,6 +64,36 @@ flowchart LR
   class E write
 ```
 
+## Install as a plugin
+
+The plugin `pronova-revops` holds the four prompts as skills, plus the field dictionary skill. Each skill asks you for the values in square brackets, runs the prompt's steps and ends with its check from checks.md.
+
+In Claude Code:
+
+1. Run `/plugin marketplace add pronovahq/revops-prompts`.
+2. Run `/plugin install pronova-revops@pronova-revops-prompts`.
+3. Call a skill by name, such as `/pronova-revops:pipeline-review-prep`, or ask for the job in your own words.
+
+On claude.ai and in the desktop app:
+
+1. Go to Customize, then Plugins.
+2. Select Add, then Add marketplace.
+3. Enter `https://github.com/pronovahq/revops-prompts` or `pronovahq/revops-prompts`.
+
+The five skills:
+
+| Skill | What it does |
+|---|---|
+| pipeline-review-prep | Lists the deals that changed, went stale or entered or left your view since last week, before the pipeline review |
+| forecast-roll-up | Lists the deals that moved in or out of commit and best case since last week, and why, before the forecast call |
+| crm-cleanup | Proposes fixes to empty fields RevOps owns and drafts notes to deal owners. The only skill that writes, and only after you approve the batch and each write |
+| handoff-note | Writes the handoff note for customer success and lists the promises the signed proposal leaves out |
+| field-dictionary | Reads your team's field dictionary before any deal, forecast, pipeline, invoice or renewal task. Also drafts one or checks it against your tools |
+
+You connect your own CRM connector in Claude. The plugin brings no connector with it. Do the steps in Set up once first.
+
+Anthropic does not review a plugin you add from a repository address. Read the skills in skills/ before you install it.
+
 ## What we tested, and what we didn't
 
 We ran all four prompts on 29 November 2026 in a HubSpot test account with 15 made-up open deals, after moving, adding and changing a few of them so each prompt had something to find. The handoff also read a test proposal in Google Drive and a test email in Gmail.
@@ -92,8 +128,9 @@ On GitHub, select Use this template to make your own copy, which can be private 
 To change a prompt:
 
 1. Edit the file in prompts/ on a branch.
-2. Add one line to CHANGELOG.md with today's date, what changed and why.
-3. Open a pull request. The template asks for a test run.
+2. Make the same change in its skill under skills/, and raise the `version` in .claude-plugin/plugin.json. A change to a check in checks.md also goes into the skill's The check step. Plugin users get a new copy only when the version changes.
+3. Add one line to CHANGELOG.md with today's date, what changed and why.
+4. Open a pull request. The template asks for a test run.
 
 ## Credentials
 

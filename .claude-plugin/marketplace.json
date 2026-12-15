@@ -1,0 +1,14 @@
+{
+  "name": "pronova-revops-prompts",
+  "description": "The pronova-revops plugin from ProNova's RevOps prompt set",
+  "owner": {
+    "name": "ProNova"
+  },
+  "plugins": [
+    {
+      "name": "pronova-revops",
+      "source": "./",
+      "description": "Five RevOps skills for a small team: pipeline review prep, forecast roll-up, CRM clean-up, handoff note and field dictionary. Each ends with a check you do before the answer goes to anyone. You connect your own CRM connector."
+    }
+  ]
+}
