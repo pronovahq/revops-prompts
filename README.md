@@ -20,7 +20,6 @@ The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check
 | CHANGELOG.md | One dated line per change to a prompt |
 | .claude-plugin/plugin.json | The plugin's name, version and description |
 | .claude-plugin/marketplace.json | The catalog that lets Claude install the plugin from this repository |
-| .claude-plugin/icon.png | The plugin's icon |
 | skills/ | The five skills: the four prompts written as steps for Claude, each with its check, plus the field dictionary skill |
 | skills/*/references/ | The HubSpot and Pipedrive steps for pipeline review prep, the forecast roll-up and CRM clean-up |
 
