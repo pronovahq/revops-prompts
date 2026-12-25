@@ -20,6 +20,7 @@ The prompts come from our post [AI for RevOps: 4 Recurring Jobs and How to Check
 | CHANGELOG.md | One dated line per change to a prompt |
 | .claude-plugin/plugin.json | The plugin's name, version and description |
 | .claude-plugin/marketplace.json | The catalog that lets Claude install the plugin from this repository |
+| .claude-plugin/icon.png | The plugin's icon |
 | skills/ | The five skills: the four prompts written as steps for Claude, each with its check, plus the field dictionary skill |
 | skills/*/references/ | The HubSpot and Pipedrive steps for pipeline review prep, the forecast roll-up and CRM clean-up |
 
@@ -109,7 +110,7 @@ We also tested the approval step on its own: Claude asked before the write, and 
 
 What we did not test: Pipedrive, the handoff's chat thread, and a real duplicate in CRM cleanup's check 3, because our test deals had no companies linked. In the forecast roll-up and cleanup checks 2 and 3, a deal search stood in for the pasted export. We'll update this repository once we've run the prompts on Pipedrive.
 
-On 15 December 2026 we ran version 0.1.0 of the plugin, loaded into Claude Code from a local folder, on Claude Sonnet 5.5. All five skills loaded and ran. We switched off every write tool for these sessions, so the runs show nothing about what a skill does when it can write. Nobody has rerun the 29 November test set through the plugin.
+On 15 December 2026 we ran version 0.1.0 of the plugin, loaded into Claude Code from a local folder, on Claude Sonnet 5.5. All five skills loaded and ran. We switched off every write tool for these sessions, so the runs show nothing about what a skill does when it can write.
 
 | Skill | What we ran | What it showed | What it did not show |
 |---|---|---|---|
@@ -119,7 +120,16 @@ On 15 December 2026 we ran version 0.1.0 of the plugin, loaded into Claude Code 
 | handoff-note | Three made-up files in a folder | Listed all three promises the proposal leaves out, each linked to its message | That its list holds only promises: it added a fourth line, "Third site needs a new quote", and the answer itself called that line a scope boundary, not a firm promise |
 | field-dictionary | The 12 questions in field-tests.md, each in a fresh session | 11 of 12 answers matched | On question 9, Claude did not pick the skill on its own. Named with `/pronova-revops:field-dictionary`, the answer matched |
 
-What we did not test through the plugin: installing from the repository address (those steps need the plugin on the main branch first), a week with real moves, CRM cleanup's checks 2 and 3 and its writes, the handoff note on Google Drive, Gmail and a chat thread, and Pipedrive.
+On 25 December 2026 we reran the 29 November test set through the plugin, on the same HubSpot test account with its 15 made-up open deals, the same test proposal in Google Drive and the same test email in Gmail. The deal history showed no change to a stage, amount or close date since 29 November. We ran version 0.1.0, loaded into Claude Code from a local folder, on Claude Sonnet 5.6. We told pipeline-review-prep, and crm-cleanup at checks 2 and 3, that today was 29 November, while forecast-roll-up and handoff-note ran on the real date, and we switched off every write tool. Each skill found what its prompt found in the first table.
+
+| Skill | What it found | What the run did not cover |
+|---|---|---|
+| pipeline-review-prep | Read all 15 deals and their history and counted the moved-and-moved-back close date as unchanged. It listed three deals: one whose stage moved back, one whose stage moved forward while the notes show no order form, and one with no activity for 48 days. It left the amount raised by 5,000 off the list, because that is below the 20% threshold we set | A write: the write tools were off |
+| forecast-roll-up | Listed the three moves, +18,000, -30,000 and +5,000, which add up to the change in the commit total from 106,000 to 99,000. It quoted both totals from what we pasted and added up none itself. For each move it wrote that the record gives no reason, and reported what the latest note says | A report export: a deal search stood in for it, as on 29 November |
+| crm-cleanup | Check 1 proposed two deal type fixes, each with the note that shows it, and put the other 13 deals under needs a person. We rejected the batch. It then wrote nothing and drafted seven notes for the deal owners | An approved batch and its writes. In the second step the HubSpot connector was not connected, so the skill wrote the seven notes from what it had read in check 1, and said so. Check 3 had no rows |
+| handoff-note | Found all three promises the proposal leaves out and linked each one to the email. Its list of promises the proposal leaves out held only those three | The chat thread |
+
+What we did not test through the plugin: installing from the repository address (those steps need the plugin on the main branch first), an approved batch and its writes in CRM cleanup, a real duplicate in its check 3, a pasted report export, the handoff note's chat thread, and Pipedrive. We did install it in Claude Code from a local copy of this repository: `claude plugin marketplace add` with the folder path, then `claude plugin install pronova-revops@pronova-revops-prompts`. Claude Code listed the plugin as enabled, version 0.1.0.
 
 Every deal in these tests is made up.
 

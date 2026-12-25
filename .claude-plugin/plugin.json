@@ -9,6 +9,7 @@
   "homepage": "https://pronovahq.com/kits/revops-prompt-set",
   "repository": "https://github.com/pronovahq/revops-prompts",
   "license": "MIT",
+  "privacyPolicyUrl": "https://pronovahq.com/privacy",
   "keywords": [
     "revops",
     "crm",
