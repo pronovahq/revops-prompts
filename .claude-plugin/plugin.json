@@ -1,0 +1,22 @@
+{
+  "name": "pronova-revops",
+  "version": "0.1.0",
+  "description": "Five RevOps skills for a small team: pipeline review prep, forecast roll-up, CRM clean-up, handoff note and field dictionary. Each ends with a check you do before the answer goes to anyone. You connect your own CRM connector.",
+  "author": {
+    "name": "ProNova",
+    "url": "https://pronovahq.com"
+  },
+  "homepage": "https://pronovahq.com/kits/revops-prompt-set",
+  "repository": "https://github.com/pronovahq/revops-prompts",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://pronovahq.com/privacy",
+  "keywords": [
+    "revops",
+    "crm",
+    "pipeline",
+    "forecast",
+    "hubspot",
+    "pipedrive",
+    "field-dictionary"
+  ]
+}
